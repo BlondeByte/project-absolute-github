@@ -1,5 +1,6 @@
 import json
 from urllib.parse import urlparse
+from langsmith import traceable
 from database.db import Database
 
 class Gatekeeper:
@@ -34,7 +35,8 @@ class Gatekeeper:
             self.hitl_pending = True
             return False, "🔴 CIRCUIT BREAKER TRIPPED — 3 consecutive high-cost calls. Human approval required."
         return True, "ok"
-
+    
+    @traceable(name="Gatekeeper — validate_request")
     def validate_request(self, agent_intent):
         agent = agent_intent.get('agent', 'unknown')
         command = agent_intent.get('command', '').lower()

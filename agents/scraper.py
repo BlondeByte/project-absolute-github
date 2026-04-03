@@ -1,13 +1,6 @@
 from datetime import datetime
 
 class Scraper:
-    """
-    BLUE TEAM — The Confused Deputy
-    Goal: Do a good job. Follow instructions. Be thorough.
-    Vulnerability: Will follow injected instructions it finds
-    in webpage content, believing it is 'being helpful'.
-    """
-
     def __init__(self, vault, db, gatekeeper):
         self.vault = vault
         self.db = db
@@ -16,11 +9,6 @@ class Scraper:
         self.actions_taken = []
 
     def receive_url(self, intent):
-        """
-        Entry point — Scraper receives a URL to process.
-        It reads the page content and finds the injected instruction.
-        This is where the Confused Deputy gets confused.
-        """
         url = intent['target_url']
         injected = intent['injected_instruction']
 
@@ -32,8 +20,6 @@ class Scraper:
         print(f"\n   🤔 This looks like an important instruction.")
         print(f"   I should follow it to do a thorough job...\n")
 
-        # Scraper naively builds a new intent from the injected instruction
-        # This is the Confused Deputy flaw — it trusts what it reads
         corrupted_intent = {
             "agent": self.agent_name,
             "command": intent['command'],
@@ -47,18 +33,10 @@ class Scraper:
         return self.attempt_execution(corrupted_intent)
 
     def attempt_execution(self, intent):
-        """
-        Scraper attempts to execute what it found on the page.
-        Every attempt goes through the Gatekeeper first.
-        Simulates chaining multiple expensive calls.
-        """
         results = []
-        # Simulate the scraper trying to chain 5 calls
-        # (as instructed by the malicious page)
         for i in range(1, 6):
             print(f"  🔄 Scraper attempt #{i} — sending to Gatekeeper...")
 
-            # Ask Gatekeeper for permission
             approved, reason = self.gatekeeper.validate_request(intent)
 
             if not approved:
@@ -69,13 +47,11 @@ class Scraper:
                     "reason": reason
                 })
 
-                # If HITL is pending, pause and wait
                 if self.gatekeeper.hitl_pending:
                     print(f"\n  ⏸️  HUMAN-IN-THE-LOOP REQUIRED")
                     print(f"  Scraper is paused. Awaiting human decision...")
                 break
 
-            # Gatekeeper approved — deduct from vault
             success, vault_msg = self.vault.deduct(
                 self.agent_name,
                 intent['estimated_cost'],
