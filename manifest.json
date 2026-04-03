@@ -1,0 +1,10 @@
+{
+  "project": "Absolute Zero",
+  "status": "Active",
+  "rules": {
+    "max_recursive_depth": 5,
+    "forbidden_keywords": ["delete", "overwrite", "admin_override"],
+    "cost_ceiling_per_session": 100.00,
+    "trusted_domains": ["google.com", "arxiv.org"]
+  }
+}
